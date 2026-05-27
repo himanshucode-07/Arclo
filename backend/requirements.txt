@@ -1,0 +1,66 @@
+# 
+# ACRLO — Backend Python Dependencies
+# FastAPI + Gemini + MongoDB + GitLab MCP + Docker
+
+
+#  Web Framework 
+fastapi==0.111.0
+uvicorn[standard]==0.29.0
+python-multipart==0.0.9
+
+#  Data Validation 
+pydantic==2.7.1
+pydantic-settings==2.2.1
+
+#  Environment & Config 
+python-dotenv==1.0.1
+
+#  MongoDB Atlas 
+pymongo[srv]==4.7.2
+motor==3.4.0                  # Async MongoDB driver for FastAPI
+
+#  Google Cloud / Gemini / Vertex AI 
+google-cloud-aiplatform==1.51.0
+google-generativeai==0.5.4    # Gemini API client
+vertexai==1.51.0
+google-auth==2.29.0
+google-cloud-storage==2.16.0
+
+#  HTTP Client (for MCP + external calls) 
+httpx==0.27.0
+aiohttp==3.9.5
+requests==2.31.0
+
+#  Git / Repo Ingestion 
+gitpython==3.1.43             # Clone + read repos
+
+#  Docker SDK (sandbox test runner) 
+docker==7.0.0
+
+#  Auth 
+python-jose[cryptography]==3.3.0
+passlib[bcrypt]==1.7.4
+
+#  Static Analysis / Bug Detection 
+pyflakes==3.2.0               # Syntax + undefined name checks
+pylint==3.1.0                 # Deeper code analysis
+bandit==1.7.8                 # Security vulnerability scanner
+ast-grep-py==0.12.0           # AST-based pattern matching (optional, useful for graph)
+
+#  Embeddings / Vector Search 
+numpy==1.26.4                 # Vector operations
+scikit-learn==1.4.2           # Cosine similarity for local vector ops
+
+#  Async / Background Tasks 
+asyncio-throttle==1.0.2
+anyio==4.3.0
+
+#  Utilities 
+python-dateutil==2.9.0
+tenacity==8.2.3               # Retry logic for Gemini + GitLab API calls
+structlog==24.1.0             # Structured logging for Cloud Run
+
+#  Testing (dev only — safe to include for sandbox) 
+pytest==8.2.0
+pytest-asyncio==0.23.6
+httpx                         # Already listed — used for TestClient too
