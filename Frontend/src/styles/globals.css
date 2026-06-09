@@ -1,0 +1,190 @@
+/* ─── TAILWIND BASE DIRECTIVES ─────────────────────────────── */
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ─── GOOGLE FONTS IMPORT ──────────────────────────────────── */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap');
+
+/* ─── CSS CUSTOM PROPERTIES ────────────────────────────────── */
+/* Yeh variables Tailwind config ke colors ko mirror karte hain */
+/* Dark mode mein :root override hota hai .dark class se */
+
+:root {
+  /* Backgrounds */
+  --bg-primary:   #ffffff;
+  --bg-secondary: #f8fafc;
+  --bg-card:      #f1f5f9;
+  --bg-elevated:  #e2e8f0;
+
+  /* Text */
+  --text-primary:   #0f172a;
+  --text-secondary: #475569;
+  --text-muted:     #94a3b8;
+
+  /* Borders */
+  --border-primary:   #e2e8f0;
+  --border-secondary: #cbd5e1;
+
+  /* Brand */
+  --brand-primary: #6366f1;
+  --brand-accent:  #3b82f6;
+
+  /* Sidebar width */
+  --sidebar-width: 240px;
+  --sidebar-collapsed-width: 64px;
+
+  /* Topbar height */
+  --topbar-height: 56px;
+}
+
+/* Dark mode variable overrides */
+.dark {
+  --bg-primary:   #080e1a;
+  --bg-secondary: #0f172a;
+  --bg-card:      #1e293b;
+  --bg-elevated:  #162032;
+
+  --text-primary:   #f1f5f9;
+  --text-secondary: #94a3b8;
+  --text-muted:     #475569;
+
+  --border-primary:   #1e293b;
+  --border-secondary: #0f172a;
+}
+
+/* ─── BASE RESET & DEFAULTS ─────────────────────────────────── */
+@layer base {
+  * {
+    @apply border-border-dark;
+    box-sizing: border-box;
+  }
+
+  html {
+    /* Smooth scrolling globally */
+    scroll-behavior: smooth;
+    /* Prevent layout shift on scrollbar appear/disappear */
+    scrollbar-gutter: stable;
+  }
+
+  body {
+    @apply bg-surface-950 text-slate-100 font-sans antialiased;
+    /* Default dark mode on */
+    min-height: 100vh;
+    /* Custom scrollbar for dark theme */
+    scrollbar-width: thin;
+    scrollbar-color: #1e293b transparent;
+  }
+
+  /* Webkit scrollbar styling */
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: #1e293b;
+    border-radius: 999px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: #334155;
+  }
+
+  /* Code elements use mono font */
+  code, pre, kbd, samp {
+    @apply font-mono;
+  }
+
+  /* Focus visible — accessibility ke liye */
+  :focus-visible {
+    @apply outline-none ring-2 ring-primary-500 ring-offset-2 ring-offset-surface-950;
+  }
+
+  /* Selection color */
+  ::selection {
+    background: rgba(99, 102, 241, 0.3);
+    color: #f1f5f9;
+  }
+}
+
+/* ─── COMPONENT LAYER ───────────────────────────────────────── */
+/* Reusable patterns jo pure Tailwind se express nahi ho paate */
+@layer components {
+
+  /* Glassmorphism card — analytics cards ke liye */
+  .card-glass {
+    @apply bg-surface-800/60 backdrop-blur-sm border border-border-dark rounded-lg;
+  }
+
+  /* Sidebar active item glow */
+  .nav-item-active {
+    @apply bg-primary-500/10 text-primary-400 border-r-2 border-primary-500;
+  }
+
+  /* Code block styling */
+  .code-block {
+    @apply font-mono text-sm bg-surface-950 border border-border-dark
+           rounded-md p-4 overflow-x-auto;
+  }
+
+  /* Shimmer loading effect */
+  .shimmer {
+    background: linear-gradient(
+      90deg,
+      #1e293b 25%,
+      #2d3f55 50%,
+      #1e293b 75%
+    );
+    background-size: 200% 100%;
+    @apply animate-shimmer;
+  }
+
+  /* Severity color utilities */
+  .severity-critical { @apply text-red-400 bg-red-500/10 border-red-500/20; }
+  .severity-high     { @apply text-orange-400 bg-orange-500/10 border-orange-500/20; }
+  .severity-medium   { @apply text-yellow-400 bg-yellow-500/10 border-yellow-500/20; }
+  .severity-low      { @apply text-green-400 bg-green-500/10 border-green-500/20; }
+
+  /* Confidence score bar track */
+  .confidence-track {
+    @apply h-1.5 rounded-full bg-surface-900 overflow-hidden;
+  }
+
+  /* Page container — consistent padding */
+  .page-container {
+    @apply max-w-[1400px] mx-auto px-6 py-6;
+  }
+}
+
+/* ─── UTILITY LAYER ─────────────────────────────────────────── */
+@layer utilities {
+
+  /* Text gradient — headings ke liye */
+  .text-gradient {
+    @apply bg-gradient-to-r from-primary-400 to-accent-400 bg-clip-text text-transparent;
+  }
+
+  /* Hide scrollbar but keep functionality */
+  .scrollbar-hide {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+  .scrollbar-hide::-webkit-scrollbar {
+    display: none;
+  }
+
+  /* Truncate multiline text */
+  .line-clamp-2 {
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+
+  /* React Flow override — graph ke liye */
+  .react-flow__node {
+    @apply font-sans;
+  }
+}
